@@ -1,0 +1,19 @@
+# Configuração ÚNICA do Pylint para o estudo (a mesma para as versões antes e depois).
+# Desligamos só mensagens que dependem do contexto do projeto (dependências, imports),
+# pois analisamos cada arquivo isoladamente.
+[MESSAGES CONTROL]
+disable=import-error,
+        no-name-in-module,
+        no-member,
+        c-extension-no-member,
+        relative-beyond-top-level,
+        cyclic-import,
+        useless-suppression,
+        locally-disabled,
+        file-ignored,
+        suppressed-message,
+        bad-inline-option,
+        raw-checker-failed
+
+[FORMAT]
+max-line-length=100

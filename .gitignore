@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+data/code/
+data/raw/
+data/tool_cache.jsonl
+.venv/
