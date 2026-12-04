@@ -25,7 +25,8 @@ from common import DATA, FIGURAS, ensure_dirs  # noqa: E402
 
 TAM = (3.4, 2.6)
 DPI = 300
-YLIM = (-8, 8)  # RQ2 e RQ3 (Pylint)
+YLIM_RQ2 = (-12, 8)  # inclui o Q1 do Codex (-11,5)
+YLIM_RQ3 = (-8, 8)
 COL = "d_pylint_dens"
 ROTULO = {"Claude_Code": "Claude\nCode", "Copilot": "Copilot", "Cursor": "Cursor",
           "Devin": "Devin", "Google_Jules": "Jules", "OpenAI_Codex": "Codex"}
@@ -91,12 +92,12 @@ def main() -> None:
     caixa(ax, list(grupos.values()))
     zero(ax)
     ax.set_xticks(range(1, len(grupos) + 1), list(grupos))
-    ax.set_ylim(*YLIM)
+    ax.set_ylim(*YLIM_RQ2)
     ax.set_ylabel("Δ densidade Pylint (issues/KLOC)", labelpad=1)
     fig.tight_layout(pad=0.3)
     salvar(fig, "fig_rq2.png")
     print(f"  [rq2] ordem por mediana: {ordem}")
-    cortes("rq2", grupos, YLIM)
+    cortes("rq2", grupos, YLIM_RQ2)
 
     # --- fig_rq3: Pylint mesclado x fechado ---
     m, c = pr.loc[pr["merged"], COL], pr.loc[~pr["merged"], COL]
@@ -105,11 +106,11 @@ def main() -> None:
     caixa(ax, list(grupos.values()), largura=0.45)
     zero(ax)
     ax.set_xticks([1, 2], list(grupos))
-    ax.set_ylim(*YLIM)
+    ax.set_ylim(*YLIM_RQ3)
     ax.set_ylabel("Δ densidade Pylint (issues/KLOC)", labelpad=1)
     fig.tight_layout(pad=0.3)
     salvar(fig, "fig_rq3.png")
-    cortes("rq3", grupos, YLIM)
+    cortes("rq3", grupos, YLIM_RQ3)
 
 
 if __name__ == "__main__":
