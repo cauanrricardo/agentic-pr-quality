@@ -1,0 +1,5 @@
+metrica,mediana_merged,mediana_closed,U,p,cliffs_delta,efeito,significativo,p_holm
+Δ densidade Pylint (issues/KLOC),-0.353,0.2641,13526.0,0.0003,-0.2226,pequeno,True,0.0012
+Δ densidade Bandit (issues/KLOC),0.0,0.0,16697.0,0.495,-0.0404,negligenciável,False,1.0
+Δ complexidade ciclomática média,0.0,0.0139,16801.5,0.5679,-0.0344,negligenciável,False,1.0
+Δ índice de manutenibilidade,-0.1988,-0.5033,18135.0,0.4869,0.0422,negligenciável,False,1.0

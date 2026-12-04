@@ -1,0 +1,5 @@
+metrica,n,media,mediana,q1,q3,%PRs piora (Δ>0),%PRs igual (Δ=0),%PRs melhora (Δ<0)
+Δ densidade Pylint (issues/KLOC),385,-3.078,-0.075,-2.345,2.245,40.0,7.532,52.468
+Δ densidade Bandit (issues/KLOC),385,1.427,0.0,-0.077,0.0,23.377,37.662,38.961
+Δ complexidade ciclomática média,385,0.094,0.001,0.0,0.154,50.13,27.532,22.338
+Δ índice de manutenibilidade,385,-1.415,-0.357,-1.691,0.0,20.519,14.286,65.195

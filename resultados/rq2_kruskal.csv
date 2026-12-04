@@ -1,0 +1,5 @@
+metrica,H,p,epsilon2,n,significativo
+Δ densidade Pylint (issues/KLOC),25.0003,0.0001,0.0651,385,True
+Δ densidade Bandit (issues/KLOC),1.6514,0.895,0.0043,385,False
+Δ complexidade ciclomática média,5.7893,0.3273,0.0151,385,False
+Δ índice de manutenibilidade,4.0112,0.5478,0.0104,385,False
