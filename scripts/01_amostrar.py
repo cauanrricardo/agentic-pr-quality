@@ -20,11 +20,14 @@ from common import RAW, DATA, ensure_dirs, parse_repo, pick_col  # noqa: E402
 REPO_ID = "hao-li/AIDev"
 
 
-def load_table(name: str, local_dir: Path | None) -> pd.DataFrame:
-    """Le <name>.parquet do Hugging Face (ou de uma pasta local)."""
+def load_table(name: str, local_dir: Path | None, columns: list[str] | None = None) -> pd.DataFrame:
+    """Le <name>.parquet do Hugging Face (ou de uma pasta local).
+
+    `columns` limita as colunas lidas (pr_commit_details tem ~12 GB por causa de `patch`).
+    """
     fname = f"{name}.parquet"
     if local_dir is not None:
-        return pd.read_parquet(local_dir / fname)
+        return pd.read_parquet(local_dir / fname, columns=columns)
     from huggingface_hub import HfApi, hf_hub_download
 
     try:
@@ -34,7 +37,7 @@ def load_table(name: str, local_dir: Path | None) -> pd.DataFrame:
         raise SystemExit(
             f"Nao consegui baixar {fname} ({exc}).\nArquivos do dataset:\n  " + "\n  ".join(files)
         )
-    return pd.read_parquet(path)
+    return pd.read_parquet(path, columns=columns)
 
 
 def main() -> None:
@@ -49,7 +52,8 @@ def main() -> None:
     ensure_dirs()
 
     pr = load_table("pull_request", args.local_dir)
-    det = load_table("pr_commit_details", args.local_dir)
+    # so as colunas usadas abaixo; ler tudo (com `patch`) estoura a RAM
+    det = load_table("pr_commit_details", args.local_dir, columns=["pr_id", "filename", "status"])
     print("Colunas pull_request:", list(pr.columns))
     print("Colunas pr_commit_details:", list(det.columns))
 
@@ -112,6 +116,7 @@ def main() -> None:
     out = amostra[[c_id, "number", "owner", "repo", c_agent, c_state, "merged", "n_py_files"]
                   + ([c_html] if c_html else [])].rename(
         columns={c_id: "pr_id", c_agent: "agent", c_state: "state"})
+    out = out.assign(_o=out.groupby("agent").cumcount()).sort_values(["_o", "agent"]).drop(columns="_o")
     out.to_csv(DATA / "amostra.csv", index=False)
     print(f"\nSalvo data/amostra.csv com {len(out)} PRs (semente={args.seed})")
     print(out.groupby(["agent", "merged"]).size().unstack(fill_value=0))
