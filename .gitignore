@@ -5,3 +5,4 @@ data/code/
 data/raw/
 data/tool_cache.jsonl
 .venv/
+logs/
