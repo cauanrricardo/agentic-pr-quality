@@ -21,6 +21,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib import cbook  # noqa: E402
+from matplotlib.ticker import ScalarFormatter  # noqa: E402
 from matplotlib.transforms import blended_transform_factory  # noqa: E402
 from scipy import stats  # noqa: E402
 from statsmodels.stats.multitest import multipletests  # noqa: E402
@@ -54,6 +55,17 @@ plt.rcParams.update({
 def virgula(x: float, nd: int) -> str:
     """Numero com virgula decimal e sinal de menos tipografico."""
     return f"{x:.{nd}f}".replace(".", ",").replace("-", "−")
+
+
+class FormatoVirgula(ScalarFormatter):
+    """Ticks com virgula decimal (0,1 em vez de 0.1)."""
+
+    def __call__(self, x, pos=None):
+        return super().__call__(x, pos).replace(".", ",")
+
+
+def virgula_y(ax) -> None:
+    ax.yaxis.set_major_formatter(FormatoVirgula())
 
 
 def cliffs_delta(x, y) -> float:  # igual ao 04_estatistica.py
@@ -123,6 +135,7 @@ def main() -> None:
         ax.set_ylim(*lim)
         ax.set_xlim(0.4, 1.6)
         ax.set_xticks([])
+        virgula_y(ax)
         ax.set_ylabel(rot, labelpad=1)
         ax.text(0.04, 0.96, f"{virgula(pct, 1)}%\npioram", transform=ax.transAxes, fontsize=7,
                 va="top", ha="left", zorder=6,
@@ -147,6 +160,7 @@ def main() -> None:
     ax.set_xlim(0.4, len(grupos) + 0.6)
     ax.set_ylim(*YLIM)
     ax.set_yticks(range(YLIM[0], YLIM[1] + 1, 4))
+    virgula_y(ax)
     ax.set_ylabel("Δ densidade Pylint (issues/KLOC)", labelpad=1)
     fig.tight_layout(pad=0.3)
     triangulos(ax, grupos, pos, YLIM, "rq2", rotulos)
@@ -173,6 +187,7 @@ def main() -> None:
     ax.set_xlim(0.4, 2.6)
     ax.set_ylim(*YLIM)
     ax.set_yticks(range(YLIM[0], YLIM[1] + 1, 4))
+    virgula_y(ax)
     ax.set_ylabel("Δ densidade Pylint (issues/KLOC)", labelpad=1)
     ax.text(0.03, 0.97, nota, transform=ax.transAxes, fontsize=7, va="top", ha="left", zorder=6,
             bbox={"fc": "white", "ec": "none", "alpha": 0.85, "pad": 1.0})
