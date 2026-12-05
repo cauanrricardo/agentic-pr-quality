@@ -67,7 +67,11 @@ Estimativas (conferir no piloto): download 20 a 40 min para ~400 PRs; ferramenta
 
 ## 6. Reprodutibilidade e publicação
 
-- Anotar: semente, data em que baixaram o AIDev, versões do Python/Pylint/Bandit/Radon (`pip freeze > requirements-lock.txt`).
+- Registro da execução completa:
+  - **Semente:** `20261201` (`python scripts/01_amostrar.py --per-agent 80 --seed 20261201`).
+  - **AIDev:** `hao-li/AIDev` no Hugging Face, revisão `b8dc67df93e7c11f6f20c84129db7232eb1ec253`, baixado em 1º/12/2026.
+  - **Python 3.12.3**, Pylint 4.1.5, Bandit 1.9.4, Radon 6.0.1.
+  - **Dependências exatas:** `requirements-lock.txt` (gerado com `pip freeze`). Para reproduzir o ambiente: `pip install -r requirements-lock.txt`.
 - Não copiar o AIDev inteiro para o repositório; `data/amostra.csv` já lista os PRs sorteados. O código baixado (`data/code/`) fica fora do Git por padrão (os arquivos pertencem aos projetos originais); o script 02 o recria.
 - Publicar o repositório no Anonymous GitHub (anonymous.4open.science) e/ou numa release no Zenodo (DOI). Escolham uma licença para o **código** (MIT ou Apache-2.0).
 
